@@ -159,8 +159,8 @@ export default function CredifyDashboard() {
     <main className="min-h-screen w-full flex flex-col items-center justify-start lg:justify-center p-3 sm:p-6 lg:p-8 overflow-x-hidden">
       <div className="glass-shell w-full max-w-6xl rounded-[32px] p-6 sm:p-8 space-y-6">
         {/* Top Header */}
-        <header className="flex items-center justify-between">
-          <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 pl-11 sm:pl-0 sm:flex-shrink-0">
+                <header className="relative flex items-center justify-between gap-3 mb-5 sm:mb-6">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <div className="w-9 h-9 rounded-xl bg-[#13242D] border border-white/15 shadow-md flex items-center justify-center flex-shrink-0">
               <svg className="w-6 h-6" viewBox="0 0 64 64" fill="none">
                 <defs>
@@ -188,18 +188,19 @@ export default function CredifyDashboard() {
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Credify
             </h1>
-            <span className="hidden sm:inline-flex glass-pill text-xs text-emerald-300 px-3 py-1 rounded-full font-medium">
+            <span className="hidden md:inline-flex glass-pill text-xs text-slate-200/90 px-3 py-1 rounded-full">
               Dual-Model AI · 79.1% Accuracy
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 pl-11 sm:pl-0 sm:flex-shrink-0">
+          {/* Desktop Controls */}
+          <div className="hidden sm:flex items-center gap-2.5">
             <button
               onClick={() => setShowControls((s) => !s)}
-              className="glass-pill hover:bg-white/15 text-xs text-slate-200 px-3.5 py-2 rounded-full flex items-center gap-1.5 transition"
+              className="glass-pill hover:bg-white/15 text-xs sm:text-sm text-slate-100 px-4 py-2 rounded-full flex items-center gap-2 whitespace-nowrap transition"
             >
-              <SlidersHorizontal className="w-3.5 h-3.5 text-lime-300" />
-              {showControls ? "Hide Sliders" : "Simulate Applicant"}
+              <SlidersHorizontal className="w-4 h-4 flex-shrink-0" />
+              <span>{showControls ? "Hide Controls" : "Simulate Applicant"}</span>
             </button>
             <button
               type="button"
@@ -211,19 +212,83 @@ export default function CredifyDashboard() {
               {theme === "dark" ? (
                 <>
                   <Sun className="w-3.5 h-3.5 text-amber-300" />
-                  <span className="hidden sm:inline">Light</span>
+                  <span>Light</span>
                 </>
               ) : (
                 <>
                   <Moon className="w-3.5 h-3.5 text-sky-500" />
-                  <span className="hidden sm:inline">Dark</span>
+                  <span>Dark</span>
                 </>
               )}
             </button>
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-sky-500 flex items-center justify-center text-sm font-bold text-slate-950 shadow">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-300/80 to-cyan-500/80 border border-white/25 flex items-center justify-center text-xs font-bold text-slate-950 shadow">
               OD
             </div>
           </div>
+
+          {/* Mobile Hamburger Trigger */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((o) => !o)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
+            className="sm:hidden w-10 h-10 rounded-2xl glass-pill flex items-center justify-center text-white hover:bg-white/15 transition"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+
+          {/* Mobile Frosted Dropdown Menu */}
+          {mobileMenuOpen && (
+            <div className="sm:hidden absolute right-0 top-12 z-40 w-64 rounded-2xl bg-[#13222a]/95 backdrop-blur-2xl border border-white/15 shadow-2xl p-3 space-y-2">
+              <div className="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-white/[0.05]">
+                <span className="text-[11px] font-medium text-emerald-300">
+                  Dual-Model AI · 79.1% Accuracy
+                </span>
+                <span className="w-6 h-6 rounded-full bg-gradient-to-br from-emerald-300/80 to-cyan-500/80 flex items-center justify-center text-[10px] font-bold text-slate-950">
+                  OD
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setShowControls((s) => !s);
+                  setMobileMenuOpen(false);
+                }}
+                className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-white hover:bg-white/10 transition"
+              >
+                <span className="flex items-center gap-2">
+                  <SlidersHorizontal className="w-4 h-4 text-sky-300" />
+                  {showControls ? "Hide What-If Controls" : "Simulate Applicant"}
+                </span>
+                <span className="text-[10px] text-slate-400">Sliders</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setTheme((t) => (t === "dark" ? "light" : "dark"));
+                  setMobileMenuOpen(false);
+                }}
+                className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-white hover:bg-white/10 transition"
+              >
+                <span className="flex items-center gap-2">
+                  {theme === "dark" ? (
+                    <>
+                      <Sun className="w-4 h-4 text-amber-300" />
+                      Switch to Light Mode
+                    </>
+                  ) : (
+                    <>
+                      <Moon className="w-4 h-4 text-sky-400" />
+                      Switch to Dark Mode
+                    </>
+                  )}
+                </span>
+                <span className="text-[10px] text-slate-400">Theme</span>
+              </button>
+            </div>
+          )}
         </header>
 
         {/* Top 3-Column Bento Row */}
@@ -414,7 +479,7 @@ export default function CredifyDashboard() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-5 gap-2 text-center">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 text-center">
                 {PRESETS.map((p, idx) => {
                   const active = idx === selectedIdx && applicant.label !== "Custom What-If";
                   return (
