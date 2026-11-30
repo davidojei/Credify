@@ -148,7 +148,7 @@ export function FeatureProgressionCard() {
       </div>
 
       {/* 7 Vertical Pill Bars */}
-      <div className="grid grid-cols-7 gap-2 items-end h-44 pt-2">
+      <div className="grid grid-cols-7 gap-1 sm:gap-2 items-end h-44 pt-2">
         {MILESTONES.map((m, idx) => {
           const isSelected = idx === activeIdx;
           return (
@@ -159,7 +159,7 @@ export function FeatureProgressionCard() {
                 setActiveIdx(idx);
                 setOpen(true);
               }}
-              className="flex flex-col items-center h-full justify-end gap-1.5 group focus:outline-none"
+              className="flex flex-col items-center h-full justify-end gap-1.5 min-w-0 group focus:outline-none"
             >
               <div className="relative w-full h-36 rounded-full bg-white/[0.06] overflow-hidden flex items-end p-0.5 transition group-hover:bg-white/[0.1]">
                 <div
@@ -170,18 +170,18 @@ export function FeatureProgressionCard() {
                       : "bg-white/20 text-slate-200 font-medium group-hover:bg-white/30"
                   }`}
                 >
-                  <span className="text-[10px] tracking-tight">
+                  <span className="text-[9px] sm:text-[10px] tracking-tight tabular-nums">
                     {(m.auc * 100).toFixed(1)}%
                   </span>
                 </div>
               </div>
               <span
-                className={`text-[11px] flex items-center gap-0.5 transition ${
+                className={`text-[9px] sm:text-[11px] truncate max-w-full flex items-center justify-center gap-0.5 transition ${
                   isSelected ? "text-white font-semibold" : "text-slate-300"
                 }`}
               >
-                {m.label}
-                {isSelected && <ChevronDown className="w-2.5 h-2.5 text-emerald-300" />}
+                <span className="truncate">{m.label}</span>
+                {isSelected && <ChevronDown className="w-2.5 h-2.5 flex-shrink-0 text-emerald-300" />}
               </span>
             </button>
           );
@@ -273,7 +273,7 @@ export function PortfolioOverviewCard() {
               Human Review
             </div>
             <div className="flex items-baseline justify-between mt-0.5">
-              <span className="text-base font-bold text-white">13.4%</span>
+              <span className="text-base font-bold text-white mr-2">13.4%</span>
               <span className="text-[11px] text-sky-300">Borderline</span>
             </div>
           </div>
