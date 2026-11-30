@@ -6,7 +6,7 @@ import { ChevronDown, Check } from "lucide-react";
 const MILESTONES = [
   {
     step: "Stage 1",
-    label: "App",
+    label: "App", short: "App",
     title: "Application Form Only",
     detail: "Baseline accuracy using basic income, loan amount, age, and employment details.",
     auc: 0.75498,
@@ -14,7 +14,7 @@ const MILESTONES = [
   },
   {
     step: "Stage 2",
-    label: "Bureau",
+    label: "Bureau", short: "Bur.",
     title: "+ External Credit Bureau",
     detail: "Added external credit bureau debt levels, active loans, and external credit ratings.",
     auc: 0.75966,
@@ -22,7 +22,7 @@ const MILESTONES = [
   },
   {
     step: "Stage 3",
-    label: "History",
+    label: "History", short: "Hist.",
     title: "+ Past Loan Applications",
     detail: "Added approval vs. refusal track record across previous loan applications.",
     auc: 0.76582,
@@ -30,7 +30,7 @@ const MILESTONES = [
   },
   {
     step: "Stage 4",
-    label: "Payments",
+    label: "Payments", short: "Pay.",
     title: "+ Installment Payment History",
     detail: "Added 13.6M historical installment records tracking late or underpaid bills.",
     auc: 0.77275,
@@ -38,7 +38,7 @@ const MILESTONES = [
   },
   {
     step: "Stage 5",
-    label: "Balances",
+    label: "Balances", short: "Bal.",
     title: "+ Card & Monthly Balances",
     detail: "Added credit card utilization and 12-month repayment trend shifts.",
     auc: 0.78144,
@@ -46,7 +46,7 @@ const MILESTONES = [
   },
   {
     step: "Stage 6",
-    label: "Tuned",
+    label: "Tuned", short: "Tune",
     title: "+ Tuned Gradient Boosting",
     detail: "Optimized tree regularization and category encoding across 153 engineered features.",
     auc: 0.78928,
@@ -54,7 +54,7 @@ const MILESTONES = [
   },
   {
     step: "Stage 7",
-    label: "Final",
+    label: "Final", short: "Final",
     title: "Final Dual-Model Ensemble",
     detail: "Blended LightGBM (43%) + XGBoost (57%) for maximum default detection accuracy.",
     auc: 0.79091,
