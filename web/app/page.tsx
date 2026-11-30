@@ -300,7 +300,7 @@ export default function CredifyDashboard() {
 
           {/* Col 2: 3 Stacked KPI Cards (3 cols) */}
           <div className="lg:col-span-3 flex flex-col justify-between gap-4">
-            <div className="glass-card rounded-3xl overflow-hidden p-4 flex items-center gap-3.5">
+            <div className="glass-card rounded-3xl overflow-hidden p-4 flex items-start gap-3 min-w-0 flex-1">
               <div className="w-11 h-11 flex-shrink-0 rounded-full bg-white/10 flex items-center justify-center text-emerald-300">
                 <TrendingDown className="w-5 h-5" />
               </div>
@@ -311,7 +311,7 @@ export default function CredifyDashboard() {
               </div>
             </div>
 
-            <div className="glass-card rounded-3xl overflow-hidden p-4 flex items-center gap-3.5">
+            <div className="glass-card rounded-3xl overflow-hidden p-4 flex items-start gap-3 min-w-0 flex-1">
               <div className="w-11 h-11 flex-shrink-0 rounded-full bg-white/10 flex items-center justify-center text-sky-300">
                 <ShieldCheck className="w-5 h-5" />
               </div>
@@ -322,7 +322,7 @@ export default function CredifyDashboard() {
               </div>
             </div>
 
-            <div className="glass-card rounded-3xl overflow-hidden p-4 flex items-center gap-3.5">
+            <div className="glass-card rounded-3xl overflow-hidden p-4 flex items-start gap-3 min-w-0 flex-1">
               <div className="w-11 h-11 flex-shrink-0 rounded-full bg-white/10 flex items-center justify-center text-lime-300">
                 <Wallet className="w-5 h-5" />
               </div>
