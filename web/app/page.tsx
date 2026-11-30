@@ -13,6 +13,8 @@ import {
   ChevronRight,
   Sun,
   Moon,
+  Menu,
+  X,
 } from "lucide-react";
 import ApplicantForm from "./applicant-form";
 import { FeatureProgressionCard, PortfolioOverviewCard } from "./model/evaluation";
@@ -110,6 +112,7 @@ export default function CredifyDashboard() {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [applicant, setApplicant] = useState<ApplicantInput>(PRESETS[0]);
   const [showControls, setShowControls] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [result, setResult] = useState<any>(null);
 

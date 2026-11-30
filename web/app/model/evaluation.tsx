@@ -180,7 +180,7 @@ export function FeatureProgressionCard() {
                   isSelected ? "text-white font-semibold" : "text-slate-300"
                 }`}
               >
-                <span className="truncate">{m.label}</span>
+                <span className="sm:hidden">{m.short}</span><span className="hidden sm:inline">{m.label}</span>
                 {isSelected && <ChevronDown className="w-2.5 h-2.5 flex-shrink-0 text-emerald-300" />}
               </span>
             </button>
