@@ -159,8 +159,8 @@ export default function CredifyDashboard() {
     <main className="min-h-screen w-full flex flex-col items-center justify-start lg:justify-center p-3 sm:p-6 lg:p-8 overflow-x-hidden">
       <div className="glass-shell w-full max-w-6xl rounded-[32px] p-6 sm:p-8 space-y-6">
         {/* Top Header */}
-                <header className="relative flex items-center justify-between gap-3 mb-5 sm:mb-6">
-          <div className="flex items-center gap-2.5 sm:gap-3">
+        <header className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 pl-11 sm:pl-0 sm:flex-shrink-0">
             <div className="w-9 h-9 rounded-xl bg-[#13242D] border border-white/15 shadow-md flex items-center justify-center flex-shrink-0">
               <svg className="w-6 h-6" viewBox="0 0 64 64" fill="none">
                 <defs>
@@ -188,19 +188,18 @@ export default function CredifyDashboard() {
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Credify
             </h1>
-            <span className="hidden md:inline-flex glass-pill text-xs text-slate-200/90 px-3 py-1 rounded-full">
+            <span className="hidden sm:inline-flex glass-pill text-xs text-emerald-300 px-3 py-1 rounded-full font-medium">
               Dual-Model AI · 79.1% Accuracy
             </span>
           </div>
 
-          {/* Desktop Controls */}
-          <div className="hidden sm:flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 pl-11 sm:pl-0 sm:flex-shrink-0">
             <button
               onClick={() => setShowControls((s) => !s)}
-              className="glass-pill hover:bg-white/15 text-xs sm:text-sm text-slate-100 px-4 py-2 rounded-full flex items-center gap-2 whitespace-nowrap transition"
+              className="glass-pill hover:bg-white/15 text-xs text-slate-200 px-3.5 py-2 rounded-full flex items-center gap-1.5 transition"
             >
-              <SlidersHorizontal className="w-4 h-4 flex-shrink-0" />
-              <span>{showControls ? "Hide Controls" : "Simulate Applicant"}</span>
+              <SlidersHorizontal className="w-3.5 h-3.5 text-lime-300" />
+              {showControls ? "Hide Sliders" : "Simulate Applicant"}
             </button>
             <button
               type="button"
@@ -212,83 +211,19 @@ export default function CredifyDashboard() {
               {theme === "dark" ? (
                 <>
                   <Sun className="w-3.5 h-3.5 text-amber-300" />
-                  <span>Light</span>
+                  <span className="hidden sm:inline">Light</span>
                 </>
               ) : (
                 <>
                   <Moon className="w-3.5 h-3.5 text-sky-500" />
-                  <span>Dark</span>
+                  <span className="hidden sm:inline">Dark</span>
                 </>
               )}
             </button>
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-300/80 to-cyan-500/80 border border-white/25 flex items-center justify-center text-xs font-bold text-slate-950 shadow">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-sky-500 flex items-center justify-center text-sm font-bold text-slate-950 shadow">
               OD
             </div>
           </div>
-
-          {/* Mobile Hamburger Trigger */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((o) => !o)}
-            aria-label="Toggle navigation menu"
-            aria-expanded={mobileMenuOpen}
-            className="sm:hidden w-10 h-10 rounded-2xl glass-pill flex items-center justify-center text-white hover:bg-white/15 transition"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-
-          {/* Mobile Frosted Dropdown Menu */}
-          {mobileMenuOpen && (
-            <div className="sm:hidden absolute right-0 top-12 z-40 w-64 rounded-2xl bg-[#13222a]/95 backdrop-blur-2xl border border-white/15 shadow-2xl p-3 space-y-2">
-              <div className="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-white/[0.05]">
-                <span className="text-[11px] font-medium text-emerald-300">
-                  Dual-Model AI · 79.1% Accuracy
-                </span>
-                <span className="w-6 h-6 rounded-full bg-gradient-to-br from-emerald-300/80 to-cyan-500/80 flex items-center justify-center text-[10px] font-bold text-slate-950">
-                  OD
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setShowControls((s) => !s);
-                  setMobileMenuOpen(false);
-                }}
-                className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-white hover:bg-white/10 transition"
-              >
-                <span className="flex items-center gap-2">
-                  <SlidersHorizontal className="w-4 h-4 text-sky-300" />
-                  {showControls ? "Hide What-If Controls" : "Simulate Applicant"}
-                </span>
-                <span className="text-[10px] text-slate-400">Sliders</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setTheme((t) => (t === "dark" ? "light" : "dark"));
-                  setMobileMenuOpen(false);
-                }}
-                className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-white hover:bg-white/10 transition"
-              >
-                <span className="flex items-center gap-2">
-                  {theme === "dark" ? (
-                    <>
-                      <Sun className="w-4 h-4 text-amber-300" />
-                      Switch to Light Mode
-                    </>
-                  ) : (
-                    <>
-                      <Moon className="w-4 h-4 text-sky-400" />
-                      Switch to Dark Mode
-                    </>
-                  )}
-                </span>
-                <span className="text-[10px] text-slate-400">Theme</span>
-              </button>
-            </div>
-          )}
         </header>
 
         {/* Top 3-Column Bento Row */}
@@ -300,7 +235,7 @@ export default function CredifyDashboard() {
 
           {/* Col 2: 3 Stacked KPI Cards (3 cols) */}
           <div className="lg:col-span-3 flex flex-col justify-between gap-4">
-            <div className="glass-card rounded-3xl overflow-hidden p-4 flex items-start gap-3 min-w-0 flex-1">
+            <div className="glass-card rounded-3xl p-4 flex items-center gap-3.5">
               <div className="w-11 h-11 flex-shrink-0 rounded-full bg-white/10 flex items-center justify-center text-emerald-300">
                 <TrendingDown className="w-5 h-5" />
               </div>
@@ -311,7 +246,7 @@ export default function CredifyDashboard() {
               </div>
             </div>
 
-            <div className="glass-card rounded-3xl overflow-hidden p-4 flex items-start gap-3 min-w-0 flex-1">
+            <div className="glass-card rounded-3xl p-4 flex items-center gap-3.5">
               <div className="w-11 h-11 flex-shrink-0 rounded-full bg-white/10 flex items-center justify-center text-sky-300">
                 <ShieldCheck className="w-5 h-5" />
               </div>
@@ -322,7 +257,7 @@ export default function CredifyDashboard() {
               </div>
             </div>
 
-            <div className="glass-card rounded-3xl overflow-hidden p-4 flex items-start gap-3 min-w-0 flex-1">
+            <div className="glass-card rounded-3xl p-4 flex items-center gap-3.5">
               <div className="w-11 h-11 flex-shrink-0 rounded-full bg-white/10 flex items-center justify-center text-lime-300">
                 <Wallet className="w-5 h-5" />
               </div>
@@ -349,14 +284,13 @@ export default function CredifyDashboard() {
             </h2>
 
             <div className="divide-y divide-white/10">
-            <div className="divide-y divide-white/10">
               {/* Row 1: Top Risk Driver */}
               <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
-                <div className="flex items-start gap-3 min-w-0 flex-1">
+                <div className="flex items-center gap-3.5">
                   <div className="w-8 h-8 flex-shrink-0 rounded-full border-2 border-lime-300/80 border-t-transparent flex items-center justify-center text-[10px] font-bold text-lime-300">
                     +Risk
                   </div>
-                  <div className="min-w-0">
+                  <div>
                     <div className="text-sm font-semibold text-white">
                       {topRisk?.title ?? "Heavy Monthly Installment Burden"}
                     </div>
@@ -372,7 +306,7 @@ export default function CredifyDashboard() {
                   <span className="text-xs text-slate-300 font-mono">
                     {topRisk ? `${topRisk.formatted_value} (${topRisk.shap_impact > 0 ? "+" : ""}${topRisk.shap_impact})` : "9.4% / yr (+0.213)"}
                   </span>
-                  <span className="bg-lime-300 text-slate-950 text-xs font-semibold px-3.5 py-1 rounded-full whitespace-nowrap">
+                  <span className="bg-lime-300 text-slate-950 text-xs font-semibold px-3.5 py-1 rounded-full">
                     Increases Risk
                   </span>
                 </div>
@@ -380,11 +314,11 @@ export default function CredifyDashboard() {
 
               {/* Row 2: Top Protective Factor */}
               <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
-                <div className="flex items-start gap-3 min-w-0 flex-1">
+                <div className="flex items-center gap-3.5">
                   <div className="w-8 h-8 flex-shrink-0 rounded-full bg-white/15 flex items-center justify-center text-emerald-300">
                     <Check className="w-4 h-4" />
                   </div>
-                  <div className="min-w-0">
+                  <div>
                     <div className="text-sm font-semibold text-white">
                       {topProtective?.title ?? "Strong External Credit Bureau Rating"}
                     </div>
@@ -400,7 +334,7 @@ export default function CredifyDashboard() {
                   <span className="text-xs text-slate-300 font-mono">
                     {topProtective ? `${topProtective.formatted_value} (${topProtective.shap_impact})` : "0.73 / 1.00 (-0.315)"}
                   </span>
-                  <span className="bg-emerald-400 text-slate-950 text-xs font-semibold px-3.5 py-1 rounded-full whitespace-nowrap">
+                  <span className="bg-emerald-400 text-slate-950 text-xs font-semibold px-3.5 py-1 rounded-full">
                     Lowers Risk
                   </span>
                 </div>
@@ -408,11 +342,11 @@ export default function CredifyDashboard() {
 
               {/* Row 3: Underwriting Cutoff Check */}
               <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
-                <div className="flex items-start gap-3 min-w-0 flex-1">
+                <div className="flex items-center gap-3.5">
                   <div className="w-8 h-8 flex-shrink-0 rounded-full border-2 border-sky-300/80 border-l-transparent flex items-center justify-center text-[10px] font-bold text-sky-300">
                     PD
                   </div>
-                  <div className="min-w-0">
+                  <div>
                     <div className="text-sm font-medium text-white">
                       Optimal Underwriting Cutoff Check
                     </div>
@@ -425,7 +359,7 @@ export default function CredifyDashboard() {
                   <span className="text-xs text-slate-300 font-mono">
                     {pdPct}% / 19.0%
                   </span>
-                  <span className={`${badgeStyle} text-xs font-semibold px-3.5 py-1 rounded-full whitespace-nowrap`}>
+                  <span className={`${badgeStyle} text-xs font-semibold px-3.5 py-1 rounded-full`}>
                     {tier === "AUTO_APPROVE" ? "Complete" : tier === "MANUAL_REVIEW" ? "On Going" : "Blocked"}
                   </span>
                 </div>
@@ -444,7 +378,7 @@ export default function CredifyDashboard() {
           {/* Bottom-Right: Applicant Preset Strip + Output Decision Card (5 cols) */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-5">
             {/* Applicant Selector Strip (matches June 2023 date strip) */}
-            <div className="glass-card rounded-3xl overflow-hidden p-5">
+            <div className="glass-card rounded-3xl p-5">
               <div className="flex items-center justify-between mb-3">
                 <div>
                   <h2 className="text-base font-semibold text-white">
@@ -505,7 +439,7 @@ export default function CredifyDashboard() {
             </div>
 
             {/* Output Card (matches bottom-right Output card) */}
-            <div className="glass-card rounded-3xl overflow-hidden p-5 flex flex-col justify-between">
+            <div className="glass-card rounded-3xl p-5 flex flex-col justify-between">
               <div className="flex items-center justify-between mb-3">
                 <h2 className="text-base font-semibold text-white">Decision Result</h2>
                 <span className="glass-pill text-xs text-slate-200 px-3 py-1 rounded-full">
@@ -516,8 +450,8 @@ export default function CredifyDashboard() {
               </div>
 
               <div className="space-y-3.5">
-                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 min-w-0">
-                  <div className="flex items-start gap-3 min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3.5">
                     <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white">
                       <Scale className="w-5 h-5" />
                     </div>
