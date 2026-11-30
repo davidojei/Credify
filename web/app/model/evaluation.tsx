@@ -229,14 +229,85 @@ export function PortfolioOverviewCard() {
     <div className="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
-        <div>
-          <h3 className="text-lg sm:text-xl font-semibold text-white tracking-tight">
-            How Loans Are Decided
-          </h3>
-          <p className="text-xs text-slate-300/80 mt-0.5">
-            Portfolio routing across 100 applications · 79.1% ROC-AUC
-          </p>
+        <div className="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h3 className="text-lg sm:text-xl font-semibold text-white tracking-tight">
+              How Loans Are Decided
+            </h3>
+            <p className="text-xs text-slate-300/80 mt-0.5">
+              Portfolio routing across 100 applications · 79.1% ROC-AUC
+            </p>
+          </div>
+          <span className="glass-pill text-[11px] font-medium text-slate-200 px-3 py-1 rounded-full whitespace-nowrap flex-shrink-0">
+            3 Outcomes
+          </span>
         </div>
+
+        {/* Segmented Proportional Allocation Bar */}
+        <div className="space-y-2">
+          <div className="h-3 w-full rounded-full bg-white/[0.06] p-0.5 flex items-center gap-1 overflow-hidden">
+            <div style={{ width: "76.4%" }} className="h-full rounded-full bg-emerald-400" />
+            <div style={{ width: "13.4%" }} className="h-full rounded-full bg-amber-300" />
+            <div style={{ width: "10.2%" }} className="h-full rounded-full bg-rose-400" />
+          </div>
+          <div className="flex items-center justify-between text-[11px] text-slate-400 px-0.5">
+            <span>0%</span>
+            <span>100% of Scored Applicants</span>
+          </div>
+        </div>
+
+        {/* Structured Tier Rows with Proper Pill Badges */}
+        <div className="space-y-2.5">
+          <div className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-2xl bg-white/[0.05] border border-white/[0.07]">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 flex-shrink-0" />
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-white truncate">Instant Approval</p>
+                <p className="text-[11px] text-slate-400 truncate">PD &lt; 14.3% cutoff</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2.5 flex-shrink-0">
+              <span className="text-sm sm:text-base font-bold text-white tabular-nums">76.4%</span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full border bg-emerald-400/15 text-emerald-300 border-emerald-400/25">
+                Low Risk
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-2xl bg-white/[0.05] border border-white/[0.07]">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-300 flex-shrink-0" />
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-white truncate">Human Review</p>
+                <p className="text-[11px] text-slate-400 truncate">14.3% – 23.8% PD</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2.5 flex-shrink-0">
+              <span className="text-sm sm:text-base font-bold text-white tabular-nums">13.4%</span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full border bg-amber-300/15 text-amber-200 border-amber-300/25">
+                Borderline
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-2xl bg-white/[0.05] border border-white/[0.07]">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="w-2.5 h-2.5 rounded-full bg-rose-400 flex-shrink-0" />
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-white truncate">Auto-Declined</p>
+                <p className="text-[11px] text-slate-400 truncate">PD &gt; 23.8% cutoff</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2.5 flex-shrink-0">
+              <span className="text-sm sm:text-base font-bold text-white tabular-nums">10.2%</span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full border bg-rose-400/15 text-rose-300 border-rose-400/25">
+                High Risk
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
         <span className="glass-pill text-[11px] font-medium text-slate-200 px-3 py-1 rounded-full whitespace-nowrap flex-shrink-0">
           3 Outcomes
         </span>
