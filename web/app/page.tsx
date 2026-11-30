@@ -349,13 +349,14 @@ export default function CredifyDashboard() {
             </h2>
 
             <div className="divide-y divide-white/10">
+            <div className="divide-y divide-white/10">
               {/* Row 1: Top Risk Driver */}
               <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
                 <div className="flex items-start gap-3 min-w-0 flex-1">
                   <div className="w-8 h-8 flex-shrink-0 rounded-full border-2 border-lime-300/80 border-t-transparent flex items-center justify-center text-[10px] font-bold text-lime-300">
                     +Risk
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-sm font-semibold text-white">
                       {topRisk?.title ?? "Heavy Monthly Installment Burden"}
                     </div>
@@ -371,7 +372,7 @@ export default function CredifyDashboard() {
                   <span className="text-xs text-slate-300 font-mono">
                     {topRisk ? `${topRisk.formatted_value} (${topRisk.shap_impact > 0 ? "+" : ""}${topRisk.shap_impact})` : "9.4% / yr (+0.213)"}
                   </span>
-                  <span className="bg-lime-300 text-slate-950 text-xs font-semibold px-3.5 py-1 rounded-full">
+                  <span className="bg-lime-300 text-slate-950 text-xs font-semibold px-3.5 py-1 rounded-full whitespace-nowrap">
                     Increases Risk
                   </span>
                 </div>
@@ -383,7 +384,7 @@ export default function CredifyDashboard() {
                   <div className="w-8 h-8 flex-shrink-0 rounded-full bg-white/15 flex items-center justify-center text-emerald-300">
                     <Check className="w-4 h-4" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-sm font-semibold text-white">
                       {topProtective?.title ?? "Strong External Credit Bureau Rating"}
                     </div>
@@ -399,7 +400,7 @@ export default function CredifyDashboard() {
                   <span className="text-xs text-slate-300 font-mono">
                     {topProtective ? `${topProtective.formatted_value} (${topProtective.shap_impact})` : "0.73 / 1.00 (-0.315)"}
                   </span>
-                  <span className="bg-emerald-400 text-slate-950 text-xs font-semibold px-3.5 py-1 rounded-full">
+                  <span className="bg-emerald-400 text-slate-950 text-xs font-semibold px-3.5 py-1 rounded-full whitespace-nowrap">
                     Lowers Risk
                   </span>
                 </div>
@@ -411,7 +412,7 @@ export default function CredifyDashboard() {
                   <div className="w-8 h-8 flex-shrink-0 rounded-full border-2 border-sky-300/80 border-l-transparent flex items-center justify-center text-[10px] font-bold text-sky-300">
                     PD
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-sm font-medium text-white">
                       Optimal Underwriting Cutoff Check
                     </div>
@@ -420,11 +421,11 @@ export default function CredifyDashboard() {
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 pl-11 sm:pl-0 sm:flex-shrink-0">
                   <span className="text-xs text-slate-300 font-mono">
                     {pdPct}% / 19.0%
                   </span>
-                  <span className={`${badgeStyle} text-xs font-semibold px-3.5 py-1 rounded-full`}>
+                  <span className={`${badgeStyle} text-xs font-semibold px-3.5 py-1 rounded-full whitespace-nowrap`}>
                     {tier === "AUTO_APPROVE" ? "Complete" : tier === "MANUAL_REVIEW" ? "On Going" : "Blocked"}
                   </span>
                 </div>
