@@ -192,127 +192,101 @@ export function FeatureProgressionCard() {
 }
 
 export function PortfolioOverviewCard() {
-  const radius = 50;
-  const circ = 2 * Math.PI * radius;
-  const approveLen = circ * 0.764;
-  const reviewLen = circ * 0.134;
-  const declineLen = circ * 0.102;
+  const outcomes = [
+    {
+      label: "Instant Approval",
+      rule: "PD < 14.3% cutoff",
+      pct: "76.4%",
+      width: "76.4%",
+      badge: "Low Risk",
+      dotClass: "bg-emerald-400",
+      barClass: "bg-emerald-400",
+      badgeClass: "bg-emerald-400/15 text-emerald-300 border-emerald-400/25",
+    },
+    {
+      label: "Human Review",
+      rule: "14.3% – 23.8% PD",
+      pct: "13.4%",
+      width: "13.4%",
+      badge: "Borderline",
+      dotClass: "bg-amber-300",
+      barClass: "bg-amber-300",
+      badgeClass: "bg-amber-300/15 text-amber-200 border-amber-300/25",
+    },
+    {
+      label: "Auto-Declined",
+      rule: "PD > 23.8% cutoff",
+      pct: "10.2%",
+      width: "10.2%",
+      badge: "High Risk",
+      dotClass: "bg-rose-400",
+      barClass: "bg-rose-400",
+      badgeClass: "bg-rose-400/15 text-rose-300 border-rose-400/25",
+    },
+  ];
 
   return (
-    <div className="glass-card rounded-3xl p-5 flex flex-col justify-between h-full">
-      <div className="flex items-start justify-between gap-3 mb-3">
-              <div className="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <h3 className="text-lg sm:text-xl font-semibold text-white tracking-tight">
-              How Loans Are Decided
-            </h3>
-            <p className="text-xs text-slate-300/80 mt-0.5">
-              Where every 100 applications go
-            </p>
-          </div>
-          <span className="glass-pill text-[11px] font-medium text-slate-200 px-3 py-1 rounded-full whitespace-nowrap flex-shrink-0">
-            3 Outcomes
-          </span>
+    <div className="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+      {/* Header */}
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h3 className="text-lg sm:text-xl font-semibold text-white tracking-tight">
+            How Loans Are Decided
+          </h3>
+          <p className="text-xs text-slate-300/80 mt-0.5">
+            Portfolio routing across 100 applications · 79.1% ROC-AUC
+          </p>
         </div>
+        <span className="glass-pill text-[11px] font-medium text-slate-200 px-3 py-1 rounded-full whitespace-nowrap flex-shrink-0">
+          3 Outcomes
+        </span>
+      </div>
 
-        <div className="flex flex-col sm:flex-row items-center gap-6">
-          {/* Segmented Donut Ring */}
-          <div className="relative w-36 h-36 flex-shrink-0 flex items-center justify-center">
-            <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90">
-              <circle
-                cx="60"
-                cy="60"
-                r="46"
-                fill="none"
-                stroke="rgba(255,255,255,0.10)"
-                strokeWidth="12"
-              />
-              {/* Instant Approval (76.4%) */}
-              <circle
-                cx="60"
-                cy="60"
-                r="46"
-                fill="none"
-                stroke="#FACC15"
-                strokeWidth="12"
-                strokeDasharray="220 289"
-                strokeDashoffset="0"
-                strokeLinecap="round"
-              />
-              {/* Human Review (13.4%) */}
-              <circle
-                cx="60"
-                cy="60"
-                r="46"
-                fill="none"
-                stroke="#38BDF8"
-                strokeWidth="12"
-                strokeDasharray="38 289"
-                strokeDashoffset="-224"
-                strokeLinecap="round"
-              />
-              {/* Auto-Declined (10.2%) */}
-              <circle
-                cx="60"
-                cy="60"
-                r="46"
-                fill="none"
-                stroke="#34D399"
-                strokeWidth="12"
-                strokeDasharray="25 289"
-                strokeDashoffset="-266"
-                strokeLinecap="round"
-              />
-            </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="text-2xl font-bold text-white tabular-nums">79.1%</span>
-              <span className="text-[11px] text-slate-300">Accuracy</span>
-            </div>
-          </div>
-
-          {/* Clean Outcome Pill Rows */}
-          <div className="w-full flex-1 space-y-2.5">
-            <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-white/[0.05] border border-white/[0.06]">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-300 flex-shrink-0" />
-                <span className="text-xs sm:text-sm font-medium text-white truncate">
-                  Instant Approval
-                </span>
-              </div>
-              <div className="flex items-center gap-2.5 flex-shrink-0">
-                <span className="text-sm font-bold text-white tabular-nums">76.4%</span>
-                <span className="text-[11px] font-medium text-emerald-300">Low risk</span>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-white/[0.05] border border-white/[0.06]">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span className="w-2.5 h-2.5 rounded-full bg-sky-400 flex-shrink-0" />
-                <span className="text-xs sm:text-sm font-medium text-white truncate">
-                  Human Review
-                </span>
-              </div>
-              <div className="flex items-center gap-2.5 flex-shrink-0">
-                <span className="text-sm font-bold text-white tabular-nums">13.4%</span>
-                <span className="text-[11px] font-medium text-sky-300">Borderline</span>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-white/[0.05] border border-white/[0.06]">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 flex-shrink-0" />
-                <span className="text-xs sm:text-sm font-medium text-white truncate">
-                  Auto-Declined
-                </span>
-              </div>
-              <div className="flex items-center gap-2.5 flex-shrink-0">
-                <span className="text-sm font-bold text-white tabular-nums">10.2%</span>
-                <span className="text-[11px] font-medium text-rose-300">High risk</span>
-              </div>
-            </div>
-          </div>
+      {/* Segmented Proportional Allocation Bar */}
+      <div className="space-y-2">
+        <div className="h-3 w-full rounded-full bg-white/[0.06] p-0.5 flex items-center gap-1 overflow-hidden">
+          {outcomes.map((item) => (
+            <div
+              key={item.label}
+              style={{ width: item.width }}
+              className={h-full rounded-full  transition-all duration-500}
+              title={${item.label}: }
+            />
+          ))}
         </div>
+        <div className="flex items-center justify-between text-[11px] text-slate-400 px-0.5">
+          <span>0%</span>
+          <span>100% of Scored Applicants</span>
+        </div>
+      </div>
+
+      {/* Structured Tier Rows */}
+      <div className="space-y-2.5">
+        {outcomes.map((item) => (
+          <div
+            key={item.label}
+            className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-2xl bg-white/[0.05] border border-white/[0.07]"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <span className={w-2.5 h-2.5 rounded-full flex-shrink-0 } />
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-white truncate">{item.label}</p>
+                <p className="text-[11px] text-slate-400 truncate">{item.rule}</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2.5 flex-shrink-0">
+              <span className="text-sm sm:text-base font-bold text-white tabular-nums">
+                {item.pct}
+              </span>
+              <span
+                className={	ext-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full border }
+              >
+                {item.badge}
+              </span>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
