@@ -350,7 +350,7 @@ export default function CredifyDashboard() {
 
             <div className="divide-y divide-white/10">
               {/* Row 1: Top Risk Driver */}
-              <div className="py-3.5 flex items-center justify-between gap-3">
+              <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
                 <div className="flex items-start gap-3 min-w-0 flex-1">
                   <div className="w-8 h-8 flex-shrink-0 rounded-full border-2 border-lime-300/80 border-t-transparent flex items-center justify-center text-[10px] font-bold text-lime-300">
                     +Risk
@@ -367,7 +367,7 @@ export default function CredifyDashboard() {
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-3 flex-shrink-0">
+                <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 pl-11 sm:pl-0 sm:flex-shrink-0">
                   <span className="text-xs text-slate-300 font-mono">
                     {topRisk ? `${topRisk.formatted_value} (${topRisk.shap_impact > 0 ? "+" : ""}${topRisk.shap_impact})` : "9.4% / yr (+0.213)"}
                   </span>
@@ -378,7 +378,7 @@ export default function CredifyDashboard() {
               </div>
 
               {/* Row 2: Top Protective Factor */}
-              <div className="py-3.5 flex items-center justify-between gap-3">
+              <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
                 <div className="flex items-start gap-3 min-w-0 flex-1">
                   <div className="w-8 h-8 flex-shrink-0 rounded-full bg-white/15 flex items-center justify-center text-emerald-300">
                     <Check className="w-4 h-4" />
@@ -395,7 +395,7 @@ export default function CredifyDashboard() {
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-3 flex-shrink-0">
+                <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 pl-11 sm:pl-0 sm:flex-shrink-0">
                   <span className="text-xs text-slate-300 font-mono">
                     {topProtective ? `${topProtective.formatted_value} (${topProtective.shap_impact})` : "0.73 / 1.00 (-0.315)"}
                   </span>
@@ -406,9 +406,9 @@ export default function CredifyDashboard() {
               </div>
 
               {/* Row 3: Underwriting Cutoff Check */}
-              <div className="py-3.5 flex items-center justify-between gap-3">
+              <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
                 <div className="flex items-start gap-3 min-w-0 flex-1">
-                  <div className="w-8 h-8 rounded-full border-2 border-sky-300/80 border-l-transparent flex items-center justify-center text-[10px] font-bold text-sky-300">
+                  <div className="w-8 h-8 flex-shrink-0 rounded-full border-2 border-sky-300/80 border-l-transparent flex items-center justify-center text-[10px] font-bold text-sky-300">
                     PD
                   </div>
                   <div>
