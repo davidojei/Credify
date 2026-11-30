@@ -1,0 +1,27 @@
+services:
+  api:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+    environment:
+      - CREDIFY_BUNDLE_PATH=/app/data/credify_production_bundle.joblib
+      - CREDIFY_TEST_PATH=/app/data/test_v4.parquet
+    command: >
+      sh -c "pip install --no-cache-dir -r requirements.txt &&
+             uvicorn api.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
+
+  web:
+    image: node:20-alpine
+    working_dir: /app/web
+    volumes:
+      - .:/app
+    environment:
+      - CREDIFY_API_URL=http://api:8000
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api

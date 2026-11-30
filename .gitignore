@@ -1,0 +1,25 @@
+# Dependencies & Next.js build output
+node_modules/
+web/node_modules/
+web/.next/
+web/out/
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Large model bundles & datasets (stored externally)
+*.parquet
+*.joblib
+*.csv
+data/*.parquet
+data/*.joblib
+
+# Environment & OS files
+.env
+.env.local
+.DS_Store
+Thumbs.db

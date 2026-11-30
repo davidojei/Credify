@@ -15,4 +15,4 @@
 
 ## Explainability & Governance
 - Every prediction exposes top SHAP risk drivers (`+PD`) and protective factors (`-PD`) for auditability and analyst review.
-- Designed as a decision-support tool for underwriting triage—not a standalone credit determination without policy compliance checks.
+- Designed as a decision-support tool for underwriting triageâ€”not a standalone credit determination without policy compliance checks.
