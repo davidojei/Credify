@@ -212,9 +212,9 @@ export function PortfolioOverviewCard() {
         </span>
       </div>
 
-      <div className="flex items-center justify-between gap-4 my-auto">
-        <div className="relative w-32 h-32 flex-shrink-0 flex items-center justify-center">
-          <svg className="w-32 h-32 -rotate-90" viewBox="0 0 124 124">
+      <div className="flex items-center justify-between gap-3 sm:gap-4 my-auto">
+        <div className="relative w-28 h-28 sm:w-32 sm:h-32 flex-shrink-0 flex items-center justify-center">
+          <svg className="w-28 h-28 sm:w-32 sm:h-32 -rotate-90" viewBox="0 0 124 124">
             <circle cx="62" cy="62" r={radius} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="13" />
             <circle
               cx="62"
@@ -255,14 +255,14 @@ export function PortfolioOverviewCard() {
           </div>
         </div>
 
-        <div className="flex-1 space-y-2.5 text-xs">
+        <div className="flex-1 min-w-0 space-y-2.5 text-xs">
           <div>
             <div className="flex items-center gap-1.5 text-slate-300">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
               Instant Approval
             </div>
-            <div className="flex items-baseline justify-between mt-0.5">
-              <span className="text-base font-bold text-white">76.4%</span>
+            <div className="flex items-baseline justify-between gap-1.5 mt-0.5">
+              <span className="text-sm sm:text-base font-bold text-white">76.4%</span>
               <span className="text-[11px] text-emerald-300">Low risk</span>
             </div>
           </div>
@@ -272,8 +272,8 @@ export function PortfolioOverviewCard() {
               <span className="w-2 h-2 rounded-full bg-amber-300" />
               Human Review
             </div>
-            <div className="flex items-baseline justify-between mt-0.5">
-              <span className="text-base font-bold text-white mr-2">13.4%</span>
+            <div className="flex items-baseline justify-between gap-1.5 mt-0.5">
+              <span className="text-sm sm:text-base font-bold text-white">13.4%</span>
               <span className="text-[11px] text-amber-300">Borderline</span>
             </div>
           </div>
@@ -283,8 +283,8 @@ export function PortfolioOverviewCard() {
               <span className="w-2 h-2 rounded-full bg-rose-400" />
               Auto-Declined
             </div>
-            <div className="flex items-baseline justify-between mt-0.5">
-              <span className="text-base font-bold text-white">10.2%</span>
+            <div className="flex items-baseline justify-between gap-1.5 mt-0.5">
+              <span className="text-sm sm:text-base font-bold text-white">10.2%</span>
               <span className="text-[11px] text-rose-300">High risk</span>
             </div>
           </div>
