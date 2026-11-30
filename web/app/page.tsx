@@ -300,7 +300,7 @@ export default function CredifyDashboard() {
 
           {/* Col 2: 3 Stacked KPI Cards (3 cols) */}
           <div className="lg:col-span-3 flex flex-col justify-between gap-4">
-            <div className="glass-card rounded-3xl p-4 flex items-center gap-3.5">
+            <div className="glass-card rounded-3xl overflow-hidden p-4 flex items-center gap-3.5">
               <div className="w-11 h-11 flex-shrink-0 rounded-full bg-white/10 flex items-center justify-center text-emerald-300">
                 <TrendingDown className="w-5 h-5" />
               </div>
@@ -311,7 +311,7 @@ export default function CredifyDashboard() {
               </div>
             </div>
 
-            <div className="glass-card rounded-3xl p-4 flex items-center gap-3.5">
+            <div className="glass-card rounded-3xl overflow-hidden p-4 flex items-center gap-3.5">
               <div className="w-11 h-11 flex-shrink-0 rounded-full bg-white/10 flex items-center justify-center text-sky-300">
                 <ShieldCheck className="w-5 h-5" />
               </div>
@@ -322,7 +322,7 @@ export default function CredifyDashboard() {
               </div>
             </div>
 
-            <div className="glass-card rounded-3xl p-4 flex items-center gap-3.5">
+            <div className="glass-card rounded-3xl overflow-hidden p-4 flex items-center gap-3.5">
               <div className="w-11 h-11 flex-shrink-0 rounded-full bg-white/10 flex items-center justify-center text-lime-300">
                 <Wallet className="w-5 h-5" />
               </div>
@@ -351,7 +351,7 @@ export default function CredifyDashboard() {
             <div className="divide-y divide-white/10">
               {/* Row 1: Top Risk Driver */}
               <div className="py-3.5 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3.5">
+                <div className="flex items-start gap-3 min-w-0 flex-1">
                   <div className="w-8 h-8 flex-shrink-0 rounded-full border-2 border-lime-300/80 border-t-transparent flex items-center justify-center text-[10px] font-bold text-lime-300">
                     +Risk
                   </div>
@@ -379,7 +379,7 @@ export default function CredifyDashboard() {
 
               {/* Row 2: Top Protective Factor */}
               <div className="py-3.5 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3.5">
+                <div className="flex items-start gap-3 min-w-0 flex-1">
                   <div className="w-8 h-8 flex-shrink-0 rounded-full bg-white/15 flex items-center justify-center text-emerald-300">
                     <Check className="w-4 h-4" />
                   </div>
@@ -407,7 +407,7 @@ export default function CredifyDashboard() {
 
               {/* Row 3: Underwriting Cutoff Check */}
               <div className="py-3.5 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3.5">
+                <div className="flex items-start gap-3 min-w-0 flex-1">
                   <div className="w-8 h-8 rounded-full border-2 border-sky-300/80 border-l-transparent flex items-center justify-center text-[10px] font-bold text-sky-300">
                     PD
                   </div>
@@ -443,7 +443,7 @@ export default function CredifyDashboard() {
           {/* Bottom-Right: Applicant Preset Strip + Output Decision Card (5 cols) */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-5">
             {/* Applicant Selector Strip (matches June 2023 date strip) */}
-            <div className="glass-card rounded-3xl p-5">
+            <div className="glass-card rounded-3xl overflow-hidden p-5">
               <div className="flex items-center justify-between mb-3">
                 <div>
                   <h2 className="text-base font-semibold text-white">
@@ -504,7 +504,7 @@ export default function CredifyDashboard() {
             </div>
 
             {/* Output Card (matches bottom-right Output card) */}
-            <div className="glass-card rounded-3xl p-5 flex flex-col justify-between">
+            <div className="glass-card rounded-3xl overflow-hidden p-5 flex flex-col justify-between">
               <div className="flex items-center justify-between mb-3">
                 <h2 className="text-base font-semibold text-white">Decision Result</h2>
                 <span className="glass-pill text-xs text-slate-200 px-3 py-1 rounded-full">
@@ -515,8 +515,8 @@ export default function CredifyDashboard() {
               </div>
 
               <div className="space-y-3.5">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3.5">
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 min-w-0">
+                  <div className="flex items-start gap-3 min-w-0 flex-1">
                     <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white">
                       <Scale className="w-5 h-5" />
                     </div>
