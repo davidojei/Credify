@@ -1,27 +1,31 @@
-services:
+﻿services:
   api:
-    image: python:3.11-slim
-    working_dir: /app
-    volumes:
-      - .:/app
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    container_name: credify-api
     environment:
       - CREDIFY_BUNDLE_PATH=/app/data/credify_production_bundle.joblib
       - CREDIFY_TEST_PATH=/app/data/test_v4.parquet
-    command: >
-      sh -c "pip install --no-cache-dir -r requirements.txt &&
-             uvicorn api.main:app --host 0.0.0.0 --port 8000"
+    volumes:
+      - ./data:/app/data
     ports:
       - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
 
   web:
-    image: node:20-alpine
-    working_dir: /app/web
-    volumes:
-      - .:/app
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    container_name: credify-web
     environment:
       - CREDIFY_API_URL=http://api:8000
-    command: sh -c "npm install && npm run dev"
     ports:
       - "3000:3000"
     depends_on:
-      - api
+      api:
+        condition: service_healthy
